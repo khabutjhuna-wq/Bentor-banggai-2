@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Antar Jemput & Carter Banggai Laut</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body { background: #f0f4f8; margin: 0; padding: 15px; color: #1e293b; }
+    .container { max-width: 480px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+    h1 { font-size: 20px; text-align: center; margin: 0 0 4px 0; color: #0f172a; }
+    .subtitle { text-align: center; font-size: 13px; color: #64748b; margin-bottom: 12px; }
+    .status-badge { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border-radius: 99px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
+    .status-online { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status-offline { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-online { background: #16a34a; box-shadow: 0 0 6px #16a34a; }
+    .dot-offline { background: #dc2626; }
+    .trip-code-box { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .trip-code-box strong { font-size: 18px; color: #1d4ed8; letter-spacing: 2px; }
+    .btn-acak { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: bold; cursor: pointer; }
+    .driver-panel { background: #1e293b; color: #fff; padding: 14px; border-radius: 12px; margin-bottom: 16px; text-align: center; border: 2px solid #38bdf8; }
+    .driver-panel h3 { margin: 0 0 8px 0; font-size: 14px; color: #38bdf8; }
+    .driver-btns { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .btn-drv { flex: 1; min-width: 80px; padding: 9px 5px; border: none; border-radius: 8px; font-weight: bold; font-size: 11px; cursor: pointer; }
+    .sync-room-bar { display: flex; gap: 6px; margin-top: 10px; background: #0f172a; padding: 8px; border-radius: 10px; }
+    .sync-room-bar input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #38bdf8; font-size: 14px; font-weight: bold; text-align: center; letter-spacing: 2px; }
+    .sync-room-bar button { padding: 8px 12px; background: #0284c7; color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; }
+    .jarak-radar { margin-top: 8px; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: bold; background: #334155; color: #fde047; line-height: 1.4; }
+    .admin-box { margin-top: 10px; background: #0f172a; border: 1px dashed #f59e0b; border-radius: 10px; padding: 10px; text-align: left; }
+    .incoming-box { margin-top: 10px; background: #0f172a; border: 1.5px solid #22c55e; border-radius: 10px; padding: 10px; text-align: left; }
+    .order-item-card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 8px; margin-top: 6px; font-size: 12px; }
+    .pax-live-box { background: #f0fdf4; border: 2px solid #16a34a; border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 12px; color: #14532d; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; background: #e2e8f0; padding: 5px; border-radius: 12px; margin-bottom: 14px; }
+    .mode-btn { border: none; background: transparent; padding: 10px 4px; border-radius: 8px; font-size: 12px; font-weight: bold; color: #475569; cursor: pointer; }
+    .mode-btn.active { background: #0284c7; color: #fff; }
+    .mode-info { background: #e0f2fe; color: #0369a1; padding: 10px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 16px; line-height: 1.4; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #334155; }
+    select, input[type="text"], input[type="number"], input[type="tel"], input[type="password"] { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; color: #0f172a; }
+    .dimensi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .dimensi-item span { display: block; font-size: 11px; color: #475569; margin-bottom: 3px; font-weight: bold; }
+    .gps-box { background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 12px; }
+    .btn-gps { width: 100%; padding: 10px; background: #0284c7; color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 6px; }
+    .counter-box { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 10px; background: #f8fafc; }
+    .counter-label strong { display: block; font-size: 14px; color: #0f172a; }
+    .counter-label span { font-size: 11px; color: #64748b; }
+    .counter-controls { display: flex; align-items: center; gap: 8px; }
+    .btn-qty { min-width: 34px; height: 34px; padding: 0 8px; border-radius: 8px; border: none; background: #0284c7; color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .qty-val { font-size: 14px; font-weight: bold; min-width: 36px; text-align: center; }
+    .checkbox-box { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fffbeb; margin-bottom: 10px; cursor: pointer; }
+    .checkbox-box input { width: 18px; height: 18px; }
+    .summary-card { background: #0f172a; color: #f8fafc; padding: 16px; border-radius: 12px; margin-top: 18px; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: #cbd5e1; }
+    .summary-row strong { color: #fff; }
+    .total-row { border-top: 1px solid #334155; padding-top: 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: bold; color: #38bdf8; }
+    .total-row span:last-child { font-size: 20px; }
+    .argo-box { background: #f0fdf4; border: 1.5px solid #16a34a; border-radius: 12px; padding: 12px; margin-top: 12px; font-size: 12px; color: #14532d; }
+    .argo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+    .argo-stat { background: #fff; border: 1px solid #bbf7d0; border-radius: 8px; padding: 8px; text-align: center; }
+    .argo-stat span { display: block; font-size: 11px; color: #64748b; }
+    .argo-stat strong { font-size: 15px; color: #0f172a; }
+    .argo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .btn-argo { padding: 10px 6px; border: none; border-radius: 8px; font-weight: bold; font-size: 12px; color: #fff; cursor: pointer; }
+    .btn-full { grid-column: span 2; padding: 11px; }
+    .garansi-box { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 12px; margin-top: 12px; font-size: 12px; color: #78350f; }
+    .rekap-box { margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; font-size: 12px; }
+    .driver-select-box { margin-top: 14px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; }
+    .wa-warn { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; margin-top: 8px; text-align: center; }
+    .btn-order-app { display: block; width: 100%; padding: 14px; background: #0284c7; color: #fff; text-align: center; font-weight: bold; font-size: 15px; border-radius: 10px; margin-top: 10px; border: none; cursor: pointer; box-shadow: 0 3px 10px rgba(2,132,199,0.25); }
+    .btn-order-app.offline-mode { background: #94a3b8; pointer-events: none; opacity: 0.7; box-shadow: none; }
+    .btn-wa { display: block; width: 100%; padding: 10px; background: #f1f5f9; color: #15803d; border: 1.5px solid #16a34a; text-align: center; text-decoration: none; font-weight: bold; font-size: 13px; border-radius: 10px; margin-top: 8px; cursor: pointer; }
+    .btn-wa.offline-mode { background: #e2e8f0; color: #94a3b8; border-color: #cbd5e1; pointer-events: none; opacity: 0.7; }
+    .btn-reset { display: block; width: 100%; padding: 10px; background: transparent; color: #64748b; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; font-weight: bold; margin-top: 8px; cursor: pointer; }
+    .btn-login-driver { display: block; width: 100%; padding: 11px; background: #1e293b; color: #38bdf8; border: none; border-radius: 10px; font-size: 13px; font-weight: bold; margin-top: 12px; cursor: pointer; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px; }
+    .modal-box { background: #fff; width: 100%; max-width: 340px; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+    .modal-box h3 { margin: 0 0 6px 0; font-size: 17px; color: #0f172a; }
+    .modal-box p { margin: 0 0 14px 0; font-size: 12px; color: #64748b; }
+    .modal-btns { display: flex; gap: 8px; margin-top: 12px; }
+    .modal-btns button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+    .btn-locked { opacity: 0.45 !important; cursor: not-allowed !important; }
+    .lock-notice { text-align: center; font-size: 11px; color: #64748b; background: #e2e8f0; padding: 5px 8px; border-radius: 6px; margin-top: 6px; font-weight: bold; }
+    .driver-secret { display: none; }
+    body.is-driver .driver-secret { display: block; }
+    body.is-driver .lock-notice { display: none; }
+    body.is-driver .btn-login-driver { display: none; }
+    body.is-driver #box-kode-penumpang { display: none; }
+    body.is-driver #pax-order-status-box { display: none; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Antar Jemput Banggai Laut</h1>
+  <div class="subtitle" id="app-subtitle">Pilih layanan, hitung tarif otomatis &amp; pesan langsung</div>
+  <div id="driver-status-badge" class="status-badge status-online">
+    <span id="driver-status-dot" class="dot dot-online"></span>
+    <span id="driver-status-text">Mengecek status driver...</span>
+  </div>
+
+  <div id="pax-order-status-box" class="pax-live-box hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <strong id="pax-order-title" style="font-size:13px;">📡 Status Pesanan Anda</strong>
+      <button type="button" id="btn-batal-order-pax" onclick="batalkanOrderPenumpang()" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-size:11px; font-weight:bold; cursor:pointer;">Batalkan</button>
+    </div>
+    <div id="pax-order-detail" style="line-height:1.4;"></div>
+  </div>
+
+  <div id="box-kode-penumpang" class="trip-code-box">
+    <div>
+      <span style="font-size:11px; color:#475569; display:block;">Kode Trip Anda (Sinkron Otomatis di APK):</span>
+      <strong id="disp-kode-penumpang">----</strong>
+      <span id="status-kunci-kode" style="font-size:11px; color:#15803d; display:block; font-weight:bold;"></span>
+    </div>
+    <button type="button" id="btn-ganti-kode" class="btn-acak" onclick="buatKodeBaru()">🔄 Acak Kode</button>
+  </div>
+
+  <div id="panel-pemilik" class="driver-panel driver-secret">
+    <h3>🛠️ Mode Driver Aktif (Sesi Hari Ini)</h3>
+    <div style="margin-bottom:8px; text-align:left;">
+      <label style="color:#cbd5e1; font-size:11px; margin-bottom:4px;">Pilih Identitas Anda (Driver yang Narik):</label>
+      <select id="pilih-driver-aktif" onchange="gantiDriverAktif()" style="padding:8px; font-size:13px;"></select>
+    </div>
+    <div class="driver-btns">
+      <button type="button" class="btn-drv" style="background:#16a34a; color:#fff;" onclick="setStatusManual('online')">ON (Siap)</button>
+      <button type="button" class="btn-drv" style="background:#d97706; color:#fff;" onclick="setStatusManual('sibuk')">SIBUK (Narik)</button>
+      <button type="button" class="btn-drv" style="background:#dc2626; color:#fff;" onclick="setStatusManual('offline')">OFF (Istirahat)</button>
+      <button type="button" class="btn-drv" style="background:#0f172a; color:#38bdf8; border:1px solid #38bdf8;" onclick="keluarModeDriver()">🔒 Keluar</button>
+    </div>
+
+    <div class="incoming-box">
+      <strong style="font-size:12px; color:#4ade80; display:block;">📥 Orderan Masuk Langsung (Live APK):</strong>
+      <div id="list-order-masuk" style="font-size:11px; color:#cbd5e1; margin-top:4px;">Belum ada orderan baru masuk.</div>
+    </div>
+
+    <div class="sync-room-bar">
+      <input type="text" id="input-kode-driver" maxlength="4" placeholder="Kode Trip (4 angka)">
+      <button type="button" onclick="hubungkanKodeDriver()">🔗 Hubungkan</button>
+    </div>
+    <div id="radar-jarak-driver" class="jarak-radar">📡 Terima order di atas atau masukkan 4 angka Kode Trip untuk menghubungkan.</div>
+    <div style="margin-top:10px;">
+      <button type="button" id="btn-buka-admin" class="btn-drv" style="width:100%; background:#f59e0b; color:#0f172a;" onclick="bukaModalAdmin()">🔐 Kelola Daftar Driver (Khusus Pemilik)</button>
+      <div id="panel-admin-wa" class="admin-box hidden">
+        <strong style="font-size:12px; color:#fbbf24; display:block; margin-bottom:6px;">👑 Tambah / Hapus Driver (Akses Pemilik)</strong>
+        <input type="text" id="admin-nama-driver" placeholder="Nama Driver (misal: Budi)" style="margin-bottom:6px; padding:8px; font-size:13px;">
+        <input type="tel" id="admin-wa-driver" placeholder="Nomor WA (misal: 085212345678)" style="margin-bottom:6px; padding:8px; font-size:13px;">
+        <button type="button" class="btn-drv" style="width:100%; background:#16a34a; color:#fff; margin-bottom:8px;" onclick="tambahDriverBaru()">➕ Simpan Data Driver</button>
+        <div id="list-admin-driver" style="font-size:11px; color:#e2e8f0; line-height:1.6;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mode-tabs">
+    <button type="button" class="mode-btn active" id="tab-antar" onclick="setMode('antar')">Antar Saja</button>
+    <button type="button" class="mode-btn" id="tab-carter" onclick="setMode('carter')">Carter / PP</button>
+    <button type="button" class="mode-btn" id="tab-barang" onclick="setMode('barang')">Angkut Barang</button>
+  </div>
+  <div class="mode-info" id="mode-desc">Mode Antar Saja: Perjalanan satu arah untuk penumpang &amp; barang bawaan standar.</div>
+
+  <div class="form-group">
+    <label for="titikA">Titik Jemput (A)</label>
+    <select id="titikA" onchange="siapOrderBaru(); hitungTarif();"></select>
+  </div>
+  <div class="gps-box">
+    <label for="alamatSpesifik">Patokan / Alamat Spesifik Jemput</label>
+    <input type="text" id="alamatSpesifik" placeholder="Contoh: Lorong samping masjid, rumah cat biru" oninput="updateLinkWA()">
+    <button type="button" class="btn-gps" onclick="ambilGPS()">📍 Pakai Titik GPS Saya (Link Maps)</button>
+    <div id="info-gps" style="font-size:11px; color:#15803d; margin-top:6px; font-weight:bold;"></div>
+    <div style="margin-top:8px; border-top:1px dashed #cbd5e1; padding-top:8px;">
+      <label for="fotoPatokan" style="font-size:12px; margin-bottom:4px;">📷 Siapkan Foto Patokan / Barang (Opsional):</label>
+      <input type="file" id="fotoPatokan" accept="image/*" onchange="cekFoto()" style="font-size:12px; width:100%;">
+      <div id="info-foto" style="font-size:11px; color:#b45309; margin-top:4px;"></div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="titikB">Tujuan (B)</label>
+    <select id="titikB" onchange="siapOrderBaru(); hitungTarif();"></select>
+  </div>
+  <div class="counter-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+    <div class="counter-label">
+      <strong>Sesuaikan Jarak (Titik Tengah / Lorong)</strong>
+      <span>Geser -100m / +100m jika naik/turun di antara 2 titik</span>
+    </div>
+    <div class="counter-controls">
+      <button type="button" class="btn-qty" style="background:#15803d;" onclick="ubahJarakManual(-100)">-100</button>
+      <span class="qty-val" id="val-koreksi-jarak">0m</span>
+      <button type="button" class="btn-qty" style="background:#15803d;" onclick="ubahJarakManual(100)">+100</button>
+    </div>
+  </div>
+
+  <div id="section-penumpang">
+    <div class="counter-box">
+      <div class="counter-label">
+        <strong>Dewasa</strong>
+        <span>Rp 4.500 / org (&gt;1 org: jarak +50%)</span>
+      </div>
+      <div class="counter-controls">
+        <button type="button" class="btn-qty" onclick="ubahQty('dewasa', -1)">-</button>
+        <span class="qty-val" id="val-dewasa">1</span>
+        <button type="button" class="btn-qty" onclick="ubahQty('dewasa', 1)">+</button>
+      </div>
+    </div>
+    <div class="counter-box">
+      <div class="counter-label">
+        <strong>Anak Kecil</strong>
+        <span>Rp 3.000 / anak (+jarak +50%)</span>
+      </div>
+      <div class="counter-controls">
+        <button type="button" class="btn-qty" onclick="ubahQty('anak', -1)">-</button>
+        <span class="qty-val" id="val-anak">0</span>
+        <button type="button" class="btn-qty" onclick="ubahQty('anak', 1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="section-barang-detail" class="hidden">
+    <div class="counter-box">
+      <div class="counter-label">
+        <strong>Jumlah Tumpukan / Unit Barang</strong>
+        <span>Makin banyak otomatis diskon volume (maks. 40%)</span>
+      </div>
+      <div class="counter-controls">
+        <button type="button" class="btn-qty" onclick="ubahQty('unitBarang', -1)">-</button>
+        <span class="qty-val" id="val-unitBarang">1</span>
+        <button type="button" class="btn-qty" onclick="ubahQty('unitBarang', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="kepadatanBarang">Tingkat Kepadatan / Bobot Muatan</label>
+      <select id="kepadatanBarang" onchange="hitungTarif()">
+        <option value="ringan">Ringan / Mengembang (Belanjaan umum, pakaian, busa)</option>
+        <option value="sedang" selected>Sedang (Dus-dusan standar, galon, perabot ringan)</option>
+        <option value="padat">Padat / Berat (Karungan penuh, material padat, kayu keras)</option>
+      </select>
+    </div>
+
+    <div class="gps-box">
+      <label style="margin-bottom:2px;">📐 Perkiraan Dimensi Total Muatan (cm)</label>
+      <span style="font-size:11px; color:#64748b; display:block; margin-bottom:6px;">Menghitung ruang bak atau atas tenda yang terpakai</span>
+      <div class="dimensi-grid">
+        <div class="dimensi-item"><span>Panjang (cm)</span><input type="number" id="dimP" value="60" min="10" oninput="hitungTarif()"></div>
+        <div class="dimensi-item"><span>Lebar (cm)</span><input type="number" id="dimL" value="40" min="10" oninput="hitungTarif()"></div>
+        <div class="dimensi-item"><span>Tinggi (cm)</span><input type="number" id="dimT" value="30" min="10" oninput="hitungTarif()"></div>
+      </div>
+    </div>
+
+    <label class="checkbox-box" style="background:#f0f9ff; border-color:#bae6fd;">
+      <input type="checkbox" id="muatTenda" onchange="hitungTarif()">
+      <div>
+        <strong style="font-size:13px; display:block; color:#0369a1;">Muat di Atas Tenda / Atap Bentor (+Rp 5.000)</strong>
+        <span style="font-size:11px; color:#475569;">Untuk barang panjang/lebar di atas atap (termasuk ikat tali)</span>
+      </div>
+    </label>
+
+    <div class="form-group">
+      <label for="opsiBongkar">🏠 Penurunan &amp; Angkat Barang di Tujuan</label>
+      <select id="opsiBongkar" onchange="hitungTarif()">
+        <option value="jalan">Turun Pinggir Jalan / Depan Pagar (Gratis — Termasuk Jasa)</option>
+        <option value="bantu">Angkat Masuk Halaman / Rumah — Dibantu Penumpang (+Rp 3.000+)</option>
+        <option value="sendiri">Angkat Masuk Halaman / Rumah — Driver Sendiri / Lepas Tangan (+Rp 6.000+)</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="section-bawaan-penumpang" class="counter-box">
+    <div class="counter-label">
+      <strong>Bawaan Ekstra Penumpang (Tumpukan / Koli)</strong>
+      <span>Gratis s.d. 2 bawaan kecil; lebih dari itu otomatis dihitung</span>
+    </div>
+    <div class="counter-controls">
+      <button type="button" class="btn-qty" onclick="ubahQty('bawaanPax', -1)">-</button>
+      <span class="qty-val" id="val-bawaanPax">0</span>
+      <button type="button" class="btn-qty" onclick="ubahQty('bawaanPax', 1)">+</button>
+    </div>
+  </div>
+
+
+  <div class="summary-card">
+    <div class="summary-row"><span>Layanan:</span><strong id="sum-layanan">Antar Saja</strong></div>
+    <div class="summary-row"><span>Total Jarak:</span><strong id="sum-jarak">840 m</strong></div>
+    <div class="summary-row"><span id="label-biaya-jarak">Biaya Jarak (Rp 2,1/m):</span><strong id="sum-biaya-jarak">Rp 1.764</strong></div>
+    <div class="summary-row"><span id="label-biaya-utama">Penumpang:</span><strong id="sum-biaya-utama">Rp 4.500</strong></div>
+    <div class="summary-row"><span>Jasa Tenda / Bongkar Masuk Rumah:</span><strong id="sum-tambahan">Rp 0</strong></div>
+    <div class="summary-row"><span>Ekstra Waktu Jalan / Tunggu:</span><strong id="sum-argo-ekstra">Rp 0</strong></div>
+    <div class="total-row"><span id="label-total-akhir">ESTIMASI AWAL</span><span id="sum-total">Rp 6.264</span></div>
+    <div id="box-perbandingan" class="hidden" style="margin-top:8px; padding-top:8px; border-top:1px dashed #475569; font-size:12px; color:#fde047;"></div>
+  </div>
+
+  <div class="argo-box">
+    <strong style="display:block; font-size:13px; color:#15803d; margin-bottom:4px;">⏱️ Argometer Waktu Perjalanan (20 km/jam)</strong>
+    <div style="font-size:11px; color:#166534; line-height:1.4;">
+      Rentang wajar: <b id="info-batas-wajar">2 – 8 menit</b>.<br>
+      • Lebih cepat: <b>+15% Prioritas</b> | Lewat batas: <b>Rp <span id="info-tarif-menit">700</span>/mnt</b>.<br>
+      • Berhenti/Tunggu: <b>Rp 167/mnt (Aktif setelah diam ≥ 2 mnt; otomatis mati saat jalan)</b>.
+    </div>
+    <div class="argo-grid">
+      <div class="argo-stat"><span>Timer Jalan</span><strong id="disp-jalan">00:00</strong></div>
+      <div class="argo-stat"><span>Timer Tunggu</span><strong id="disp-tunggu">00:00</strong></div>
+    </div>
+    <div id="argo-status-text" style="text-align:center; font-weight:bold; font-size:12px; color:#0f172a;">Status: Siap Berangkat</div>
+    <div class="argo-btns">
+      <button type="button" class="btn-argo driver-ctrl" style="background:#16a34a;" onclick="modeArgo('jalan')">▶️ Jalan / Lanjut</button>
+      <button type="button" class="btn-argo driver-ctrl" style="background:#d97706;" onclick="modeArgo('tunggu')">⏸️ Berhenti / Tunggu</button>
+      <button type="button" class="btn-argo btn-full driver-ctrl" style="background:#0f172a;" onclick="selesaiArgo()">🏁 Selesai Perjalanan (Catat &amp; Hitung Akhir)</button>
+      <button type="button" class="btn-argo btn-full driver-ctrl" style="background:#0284c7;" onclick="resetArgoDriver()">➕ Siap Order Berikutnya (Reset Timer ke 00:00)</button>
+    </div>
+    <div class="lock-notice">🔒 Tombol argometer di atas terkunci (Otomatis ikut HP Driver saat sinkron)</div>
+  </div>
+
+
+  <div class="garansi-box">
+    <strong style="display:block; font-size:13px; color:#b45309; margin-bottom:4px;">🚨 Garansi Jemput 15 Menit (Tanpa Toleransi)</strong>
+    <div style="line-height:1.4;">
+      • Driver telat &gt;15 mnt: <b>Diskon 15% (<span id="val-kompensasi">Rp 940</span>)</b>.<br>
+      • Penumpang tunggu &gt;10 mnt: <b>Bayar +15% (<span id="val-denda">Rp 940</span>)</b>.
+    </div>
+    <button type="button" id="btn-timer-15" class="driver-ctrl" onclick="mulaiTimerJemput()" style="width:100%; padding:9px; background:#d97706; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:12px; cursor:pointer; margin-top:6px;">▶️ Driver Terima Order (Mulai 15 Menit)</button>
+    <div class="lock-notice">🔒 Timer jemput otomatis berjalan saat Driver menerima order</div>
+    <div id="display-timer" style="text-align:center; font-weight:bold; font-size:12px; margin-top:6px; color:#b45309;"></div>
+  </div>
+
+  <div class="driver-select-box">
+    <label for="pilihDriverWA">🛵 Pilih Driver Tujuan:</label>
+    <select id="pilihDriverWA" onchange="updateLinkWA()"></select>
+    <div id="notif-wa-driver" class="wa-warn hidden">⛔ Driver ini sedang OFF / Sibuk (Tidak dapat menerima order saat ini)</div>
+    <button type="button" id="btn-pesan-apk" class="btn-order-app" onclick="kirimOrderDalamAPK()">🚀 Pesan Bentor Sekarang (Langsung di APK)</button>
+    <a id="btn-wa-link" class="btn-wa" href="#" target="_blank">💬 Chat WA (Cadangan)</a>
+  </div>
+
+  <button type="button" class="btn-reset" onclick="resetSemua()">Reset Formulir</button>
+  <button type="button" class="btn-login-driver" onclick="bukaModalSandi()">🔑 Masuk Mode Driver</button>
+
+  <div class="rekap-box driver-secret">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <strong style="color:#0f172a;">📋 Catatan Order Selesai: <span id="total-trip-count" style="color:#0284c7;">0</span> Penumpang / Trip</strong>
+      <button type="button" onclick="hapusRiwayat()" style="border:none; background:transparent; color:#dc2626; font-size:11px; font-weight:bold; cursor:pointer;">Hapus Rekap</button>
+    </div>
+    <div style="font-size:12px; font-weight:bold; color:#15803d; margin-bottom:6px;">Total Pendapatan: <span id="total-pendapatan">Rp 0</span></div>
+    <div id="list-riwayat" style="max-height:150px; overflow-y:auto; color:#475569; line-height:1.5;">Belum ada orderan selesai.</div>
+  </div>
+</div>
+<div id="modal-sandi" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>🔑 Masuk Mode Driver</h3>
+    <p>Ketik sandi driver untuk membuka kendali timer &amp; status (otomatis keluar saat tutup APK / ganti hari).</p>
+    <input type="password" id="input-sandi-driver" placeholder="Ketik sandi driver..." autocomplete="off">
+    <div id="pesan-sandi-salah" style="color:#dc2626; font-size:12px; font-weight:bold; margin-top:6px; display:none;">❌ Sandi driver salah!</div>
+    <div class="modal-btns">
+      <button type="button" style="background:#e2e8f0; color:#334155;" onclick="tutupModalSandi()">Batal</button>
+      <button type="button" style="background:#0284c7; color:#fff;" onclick="prosesLoginDriver()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-admin" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>👑 Verifikasi Pemilik</h3>
+    <p>Ketik sandi pemilik untuk menambah atau menghapus data driver.</p>
+    <input type="password" id="input-sandi-admin" placeholder="Ketik sandi pemilik..." autocomplete="off">
+    <div id="pesan-admin-salah" style="color:#dc2626; font-size:12px; font-weight:bold; margin-top:6px; display:none;">❌ Sandi pemilik salah!</div>
+    <div class="modal-btns">
+      <button type="button" style="background:#e2e8f0; color:#334155;" onclick="tutupModalAdmin()">Batal</button>
+      <button type="button" style="background:#f59e0b; color:#0f172a;" onclick="prosesLoginAdmin()">Buka Kelola Driver</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var SANDI_DRIVER = "Marvinuni";
+  var SANDI_ADMIN = "Salima";
+  var FIREBASE_URL = ["https:", "", "bentor-balut-default-rtdb.asia-southeast1.firebasedatabase.app"].join("/");
+  var TARIF_METER = 2.1;
+  var isDriver = false, isAdmin = false, kodeTripAktif = "", kodeTerkunciDriver = false, isRoomConnected = false;
+  var linkMapsGPS = "", adaFoto = false, fotoBase64 = "", timerJemputInterval = null;
+  var argoInterval = null, argoMode = "stop", argoStartTime = 0, baseDetikJalan = 0, baseDetikTunggu = 0;
+  var detikJalan = 0, detikTunggu = 0, estimasiAwalSimpan = 0, argoSelesai = false;
+  var batasCepatMnt = 2, batasLambatMnt = 8, tarifPerMenitJalan = 700, lastJemputSync = 0;
+  var gpsDriverLat = null, gpsDriverLon = null, gpsPaxLat = null, gpsPaxLon = null, jarakAntarHP = null;
+  var diamSejakTime = 0, lastAnchorLat = null, lastAnchorLon = null, bolehModeTunggu = false;
+  var orderAktifPax = null;
+  var daftarDriver = [
+    { id: "drv1", nama: "Marvin (Utama)", wa: "6285256295878", status: "online" }
+  ];
+  var driverAktifId = "drv1";
+
+  var lokasiData = [
+    { nama: "Jl. Baru", pos: 0 }, { nama: "Boneaka", pos: 840 }, { nama: "Pasar Tua", pos: 1260 },
+    { nama: "Taman Kota", pos: 1610 }, { nama: "Pasar Baru", pos: 1960 }, { nama: "Kilo 1", pos: 2660 },
+    { nama: "Mbeang", pos: 3850 }, { nama: "Bobolon", pos: 5250 }, { nama: "Tinakin Laut", pos: 7000 },
+    { nama: "Adean", pos: 11200 }
+  ];
+  var currentMode = "antar", koreksiJarak = 0;
+  var state = { dewasa: 1, anak: 0, bawaanPax: 0, unitBarang: 1 };
+
+  function getTanggalHariIni() {
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+
+  function initKodeTrip() {
+    var k = localStorage.getItem("kode_trip_bentor");
+    if (!k || k.length !== 4) {
+      k = String(Math.floor(1000 + Math.random() * 9000));
+      localStorage.setItem("kode_trip_bentor", k);
+    }
+    kodeTripAktif = k;
+    document.getElementById("disp-kode-penumpang").innerText = kodeTripAktif;
+  }
+
+  function buatKodeBaru() {
+    if (kodeTerkunciDriver) return;
+    kodeTripAktif = String(Math.floor(1000 + Math.random() * 9000));
+    localStorage.setItem("kode_trip_bentor", kodeTripAktif);
+    document.getElementById("disp-kode-penumpang").innerText = kodeTripAktif;
+    updateLinkWA();
+  }
+  function terapkanKunciTombol() {
+    var btns = document.querySelectorAll(".driver-ctrl");
+    var bolehKontrol = isDriver && isRoomConnected;
+    var jarakAman50m = (jarakAntarHP !== null && jarakAntarHP <= 50) || !FIREBASE_URL;
+    for (var i = 0; i < btns.length; i++) {
+      var aksi = btns[i].getAttribute("onclick") || "";
+      var isBtnJalan = aksi.indexOf("'jalan'") !== -1;
+      var isBtnTunggu = aksi.indexOf("'tunggu'") !== -1;
+      var isBtnSelesai = aksi.indexOf("selesaiArgo") !== -1;
+      var aktif = false;
+      if (bolehKontrol) {
+        if (isBtnJalan) {
+          aktif = (argoMode !== "stop") || jarakAman50m;
+        } else if (isBtnTunggu) {
+          aktif = bolehModeTunggu && (argoMode === "jalan");
+        } else if (isBtnSelesai) {
+          aktif = (argoMode !== "stop");
+        } else {
+          aktif = true;
+        }
+      }
+      btns[i].disabled = !aktif;
+      if (aktif) btns[i].classList.remove("btn-locked");
+      else btns[i].classList.add("btn-locked");
+    }
+  }
+
+  function cekAksesDriver() {
+    var sesi = sessionStorage.getItem("sesi_driver_bentor");
+    var tglSesi = sessionStorage.getItem("tgl_driver_bentor");
+    isDriver = (sesi === "true" && tglSesi === getTanggalHariIni());
+    if (!isDriver) {
+      sessionStorage.removeItem("sesi_driver_bentor");
+      sessionStorage.removeItem("tgl_driver_bentor");
+      sessionStorage.removeItem("sesi_admin_bentor");
+      isAdmin = false;
+      isRoomConnected = false;
+      document.body.classList.remove("is-driver");
+      document.getElementById("panel-admin-wa").classList.add("hidden");
+      document.getElementById("app-subtitle").innerText = "Pilih layanan, hitung tarif otomatis & pesan langsung";
+      initKodeTrip();
+    } else {
+      document.body.classList.add("is-driver");
+      document.getElementById("app-subtitle").innerText = "MODE DRIVER AKTIF — Terima Order Langsung di APK";
+      var savedRoom = sessionStorage.getItem("room_driver_aktif") || "";
+      if (savedRoom) { kodeTripAktif = savedRoom; document.getElementById("input-kode-driver").value = savedRoom; isRoomConnected = true; }
+      isAdmin = (sessionStorage.getItem("sesi_admin_bentor") === "true");
+      if (isAdmin) { document.getElementById("panel-admin-wa").classList.remove("hidden"); renderAdminDriver(); }
+    }
+    terapkanKunciTombol();
+  }
+
+  function bukaModalSandi() {
+    document.getElementById("input-sandi-driver").value = "";
+    document.getElementById("pesan-sandi-salah").style.display = "none";
+    document.getElementById("modal-sandi").classList.remove("hidden");
+    setTimeout(function() { document.getElementById("input-sandi-driver").focus(); }, 100);
+  }
+
+  function tutupModalSandi() { document.getElementById("modal-sandi").classList.add("hidden"); }
+
+  function prosesLoginDriver() {
+    var val = document.getElementById("input-sandi-driver").value.trim();
+    if (val === SANDI_DRIVER) {
+      sessionStorage.setItem("sesi_driver_bentor", "true");
+      sessionStorage.setItem("tgl_driver_bentor", getTanggalHariIni());
+      tutupModalSandi();
+      cekAksesDriver();
+      muatOrderMasukDriver();
+    } else {
+      document.getElementById("pesan-sandi-salah").style.display = "block";
+    }
+  }
+
+  function keluarModeDriver() {
+    sessionStorage.removeItem("sesi_driver_bentor");
+    sessionStorage.removeItem("tgl_driver_bentor");
+    sessionStorage.removeItem("sesi_admin_bentor");
+    sessionStorage.removeItem("room_driver_aktif");
+    cekAksesDriver();
+  }
+
+  function bukaModalAdmin() {
+    if (!isDriver) return;
+    if (isAdmin) { document.getElementById("panel-admin-wa").classList.toggle("hidden"); renderAdminDriver(); return; }
+    document.getElementById("input-sandi-admin").value = "";
+    document.getElementById("pesan-admin-salah").style.display = "none";
+    document.getElementById("modal-admin").classList.remove("hidden");
+    setTimeout(function() { document.getElementById("input-sandi-admin").focus(); }, 100);
+  }
+
+  function tutupModalAdmin() { document.getElementById("modal-admin").classList.add("hidden"); }
+
+  function prosesLoginAdmin() {
+    var val = document.getElementById("input-sandi-admin").value.trim();
+    if (val === SANDI_ADMIN) {
+      isAdmin = true;
+      sessionStorage.setItem("sesi_admin_bentor", "true");
+      tutupModalAdmin();
+      document.getElementById("panel-admin-wa").classList.remove("hidden");
+      renderAdminDriver();
+    } else {
+      document.getElementById("pesan-admin-salah").style.display = "block";
+    }
+  }
+  function formatNomorWA(hp) {
+    var clean = hp.replace(/[^0-9]/g, "");
+    if (clean.indexOf("0") === 0) clean = "62" + clean.substring(1);
+    return clean;
+  }
+
+  function simpanDaftarDriver() {
+    localStorage.setItem("daftar_driver_bentor", JSON.stringify(daftarDriver));
+    if (FIREBASE_URL) {
+      fetch(FIREBASE_URL + "/drivers.json", { method: "PUT", body: JSON.stringify(daftarDriver) }).catch(function(){});
+    }
+    renderPilihanDriver();
+    if (isAdmin) renderAdminDriver();
+  }
+
+  function muatDaftarDriver() {
+    var lokal = localStorage.getItem("daftar_driver_bentor");
+    if (lokal) {
+      try { var arr = JSON.parse(lokal); if (arr && arr.length > 0) daftarDriver = arr; } catch(e) {}
+    }
+    renderPilihanDriver();
+    if (FIREBASE_URL) {
+      fetch(FIREBASE_URL + "/drivers.json").then(function(r){ return r.json(); }).then(function(d){
+        if (d && Array.isArray(d) && d.length > 0) {
+          daftarDriver = d;
+          localStorage.setItem("daftar_driver_bentor", JSON.stringify(daftarDriver));
+          renderPilihanDriver();
+          if (isAdmin) renderAdminDriver();
+        }
+      }).catch(function(){});
+    }
+  }
+
+  function tambahDriverBaru() {
+    if (!isDriver || !isAdmin) return;
+    var nama = document.getElementById("admin-nama-driver").value.trim();
+    var waRaw = document.getElementById("admin-wa-driver").value.trim();
+    var wa = formatNomorWA(waRaw);
+    if (!nama || wa.length < 10) { alert("Isi nama driver dan nomor WA yang valid."); return; }
+    daftarDriver.push({ id: "drv_" + Date.now(), nama: nama, wa: wa, status: "online" });
+    document.getElementById("admin-nama-driver").value = "";
+    document.getElementById("admin-wa-driver").value = "";
+    simpanDaftarDriver();
+  }
+
+  function hapusDriver(idx) {
+    if (!isDriver || !isAdmin || idx === 0) return;
+    if (confirm("Hapus driver " + daftarDriver[idx].nama + "?")) {
+      daftarDriver.splice(idx, 1);
+      simpanDaftarDriver();
+    }
+  }
+
+  function renderAdminDriver() {
+    var html = "";
+    for (var i = 0; i < daftarDriver.length; i++) {
+      var drv = daftarDriver[i];
+      var btnHapus = (i === 0) ? "<span style='color:#94a3b8;'>(Utama)</span>" : "<button type='button' onclick='hapusDriver(" + i + ")' style='background:#dc2626; color:#fff; border:none; border-radius:4px; padding:2px 6px; font-size:10px; cursor:pointer;'>Hapus</button>";
+      html += "<div style='display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding:4px 0;'><span>• <b>" + drv.nama + "</b> (+" + drv.wa + ")</span>" + btnHapus + "</div>";
+    }
+    document.getElementById("list-admin-driver").innerHTML = html;
+  }
+
+  function renderPilihanDriver() {
+    var selDrv = document.getElementById("pilih-driver-aktif");
+    var selWA = document.getElementById("pilihDriverWA");
+    var prevDrv = selDrv.value || driverAktifId;
+    var prevWA = selWA.value;
+    selDrv.innerHTML = ""; selWA.innerHTML = "";
+    var adaOnline = false;
+    for (var i = 0; i < daftarDriver.length; i++) {
+      var d = daftarDriver[i];
+      var stLabel = (d.status === "online") ? "🟢 Siap" : (d.status === "sibuk" ? "🟠 Sibuk/Narik" : "🔴 OFF");
+      if (d.status === "online") adaOnline = true;
+      var o1 = document.createElement("option"); o1.value = d.id; o1.text = d.nama + " (" + stLabel + ")";
+      if (d.id === prevDrv) o1.selected = true; selDrv.add(o1);
+      var o2 = document.createElement("option"); o2.value = d.id; o2.text = d.nama + " — " + stLabel;
+      if (d.id === prevWA) o2.selected = true; selWA.add(o2);
+    }
+    if (selDrv.value) driverAktifId = selDrv.value;
+    document.getElementById("driver-status-badge").className = "status-badge " + (adaOnline ? "status-online" : "status-offline");
+    document.getElementById("driver-status-dot").className = "dot " + (adaOnline ? "dot-online" : "dot-offline");
+    document.getElementById("driver-status-text").innerText = adaOnline ? "Driver Aktif / Siap Terima Order" : "Semua Driver Sedang Sibuk / Istirahat";
+    updateLinkWA();
+  }
+
+  function gantiDriverAktif() {
+    driverAktifId = document.getElementById("pilih-driver-aktif").value;
+    localStorage.setItem("driver_aktif_id", driverAktifId);
+    muatOrderMasukDriver();
+  }
+
+  function kirimOrderDalamAPK() {
+    if (isDriver) { alert("Anda sedang berada di Mode Driver."); return; }
+    var selId = document.getElementById("pilihDriverWA").value;
+    var drvObj = daftarDriver[0];
+    for (var i = 0; i < daftarDriver.length; i++) { if (daftarDriver[i].id === selId) { drvObj = daftarDriver[i]; break; } }
+    if (drvObj.status !== "online") {
+      alert("Driver " + drvObj.nama + " sedang OFF / Sibuk. Silakan pilih driver lain yang berstatus Siap.");
+      return;
+    }
+
+    var namaA = lokasiData[document.getElementById("titikA").value].nama;
+    var namaB = lokasiData[document.getElementById("titikB").value].nama;
+    var alm = document.getElementById("alamatSpesifik").value.trim();
+    var totalStr = document.getElementById("sum-total").innerText;
+    var det = "";
+    if (currentMode === "barang") {
+      var dimStr = document.getElementById("dimP").value + "x" + document.getElementById("dimL").value + "x" + document.getElementById("dimT").value + "cm";
+      var tendaStr = document.getElementById("muatTenda").checked ? " | Atas Tenda" : "";
+      var bkrVal = document.getElementById("opsiBongkar").value;
+      var bkrStr = (bkrVal === "jalan") ? "Turun Pinggir Jalan" : (bkrVal === "bantu" ? "Masuk Rumah (Dibantu)" : "Masuk Rumah (Angkat Sendiri)");
+      det = state.unitBarang + " unit (" + document.getElementById("kepadatanBarang").value + ", " + dimStr + tendaStr + ") • " + bkrStr;
+    } else {
+      det = state.dewasa + " Dewasa, " + state.anak + " Anak" + (state.bawaanPax > 0 ? " • Bawaan: " + state.bawaanPax + " unit" : "");
+    }
+
+    var orderPayload = {
+      kode: kodeTripAktif,
+      driverId: drvObj.id,
+      driverNama: drvObj.nama,
+      layanan: document.getElementById("sum-layanan").innerText,
+      mode: currentMode,
+      titikAIdx: parseInt(document.getElementById("titikA").value, 10),
+      titikBIdx: parseInt(document.getElementById("titikB").value, 10),
+      koreksiJarak: koreksiJarak,
+      state: state,
+      titikA: namaA,
+      titikB: namaB,
+      alamatSpesifik: alm,
+      jarak: document.getElementById("sum-jarak").innerText,
+      detail: det,
+      estimasi: totalStr,
+      estimasiAngka: estimasiAwalSimpan,
+      gpsMaps: linkMapsGPS,
+      foto: fotoBase64 || "",
+      statusOrder: "menunggu",
+      createdAt: Date.now()
+    };
+
+    var btnOrder = document.getElementById("btn-pesan-apk");
+    btnOrder.innerText = "⏳ Mengirim Pesanan ke Driver...";
+    btnOrder.disabled = true;
+
+    fetch(FIREBASE_URL + "/orders/" + kodeTripAktif + ".json", {
+      method: "PUT",
+      body: JSON.stringify(orderPayload)
+    }).then(function() {
+      if (gpsPaxLat !== null) {
+        fetch(FIREBASE_URL + "/trips/" + kodeTripAktif + "/pax.json", {
+          method: "PUT",
+          body: JSON.stringify({ lat: gpsPaxLat, lon: gpsPaxLon, updatedAt: Date.now() })
+        }).catch(function(){});
+      }
+      orderAktifPax = orderPayload;
+      localStorage.setItem("order_aktif_pax", JSON.stringify(orderPayload));
+      tampilkanStatusOrderPenumpang(orderPayload);
+      btnOrder.innerText = "✅ Pesanan Terkirim (Menunggu Konfirmasi)";
+      btnOrder.disabled = false;
+    }).catch(function() {
+      alert("Gagal terhubung ke server. Periksa koneksi internet Anda atau gunakan tombol Chat WA Cadangan.");
+      btnOrder.innerText = "🚀 Pesan Bentor Sekarang (Langsung di APK)";
+      btnOrder.disabled = false;
+    });
+  }
+
+  function tampilkanStatusOrderPenumpang(ord) {
+    var box = document.getElementById("pax-order-status-box");
+    if (!ord) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    var titleEl = document.getElementById("pax-order-title");
+    var detEl = document.getElementById("pax-order-detail");
+    var btnBatal = document.getElementById("btn-batal-order-pax");
+
+    if (ord.statusOrder === "menunggu") {
+      box.style.background = "#fffbeb"; box.style.borderColor = "#f59e0b";
+      titleEl.style.color = "#b45309";
+      titleEl.innerText = "⏳ Menunggu Konfirmasi " + ord.driverNama + "...";
+      btnBatal.classList.remove("hidden");
+    } else if (ord.statusOrder === "diterima") {
+      box.style.background = "#f0fdf4"; box.style.borderColor = "#16a34a";
+      titleEl.style.color = "#15803d";
+      titleEl.innerText = "✅ Order Diterima " + ord.driverNama + " (Menuju Lokasi Jemput)";
+      btnBatal.classList.add("hidden");
+    } else if (ord.statusOrder === "selesai") {
+      box.style.background = "#eff6ff"; box.style.borderColor = "#2563eb";
+      titleEl.style.color = "#1d4ed8";
+      titleEl.innerText = "🏁 Perjalanan Selesai";
+      btnBatal.classList.remove("hidden");
+      btnBatal.innerText = "Tutup";
+    }
+    detEl.innerHTML = "<b>Kode #" + ord.kode + "</b> • " + ord.layanan + " (" + ord.titikA + " → " + ord.titikB + ")<br>Estimasi: <b>" + ord.estimasi + "</b>" + (ord.alamatSpesifik ? "<br>Patokan: " + ord.alamatSpesifik : "");
+  }
+
+  function batalkanOrderPenumpang() {
+    if (!orderAktifPax) return;
+    if (orderAktifPax.statusOrder !== "selesai" && !confirm("Batalkan pesanan ini?")) return;
+    fetch(FIREBASE_URL + "/orders/" + orderAktifPax.kode + ".json", { method: "DELETE" }).catch(function(){});
+    orderAktifPax = null;
+    localStorage.removeItem("order_aktif_pax");
+    kodeTerkunciDriver = false;
+    document.getElementById("btn-ganti-kode").disabled = false;
+    document.getElementById("btn-ganti-kode").classList.remove("btn-locked");
+    document.getElementById("status-kunci-kode").innerText = "";
+    document.getElementById("btn-pesan-apk").innerText = "🚀 Pesan Bentor Sekarang (Langsung di APK)";
+    document.getElementById("pax-order-status-box").classList.add("hidden");
+    buatKodeBaru();
+  }
+  function muatOrderMasukDriver() {
+    if (!isDriver || !FIREBASE_URL) return;
+    fetch(FIREBASE_URL + "/orders.json").then(function(r){ return r.json(); }).then(function(data){
+      var box = document.getElementById("list-order-masuk");
+      if (!data) { box.innerHTML = "Belum ada orderan baru masuk."; return; }
+      var html = "", adaOrder = false;
+      var keys = Object.keys(data);
+      for (var i = 0; i < keys.length; i++) {
+        var ord = data[keys[i]];
+        if (!ord || !ord.kode) continue;
+        if (ord.statusOrder === "menunggu" || (ord.statusOrder === "diterima" && ord.driverId === driverAktifId)) {
+          adaOrder = true;
+          var isAktif = (ord.statusOrder === "diterima");
+          var badge = isAktif ? "<span style='background:#16a34a;color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;'>SEDANG DIKERJAKAN</span>" : "<span style='background:#f59e0b;color:#0f172a;padding:2px 6px;border-radius:4px;font-size:10px;'>ORDER BARU</span>";
+          var mapsLink = ord.gpsMaps ? "<br><a href='" + ord.gpsMaps + "' target='_blank' style='color:#38bdf8;font-weight:bold;'>📍 Buka Lokasi Jemput di Maps</a>" : "";
+          var fotoView = ord.foto ? "<br><img src='" + ord.foto + "' style='max-width:100%;max-height:110px;border-radius:6px;margin-top:4px;'>" : "";
+          var btnAksi = isAktif
+            ? "<button type='button' onclick='pilihOrderAktifDriver(\"" + ord.kode + "\")' style='width:100%;margin-top:6px;padding:7px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;'>🔗 Sinkronkan ke Argometer (#" + ord.kode + ")</button>"
+            : "<div style='display:flex;gap:6px;margin-top:6px;'><button type='button' onclick='terimaOrderDriver(\"" + ord.kode + "\")' style='flex:2;padding:8px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;'>✅ Terima Order</button><button type='button' onclick='tolakOrderDriver(\"" + ord.kode + "\")' style='flex:1;padding:8px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;'>Tolak</button></div>";
+
+          html += "<div class='order-item-card'>" +
+            "<div style='display:flex;justify-content:space-between;align-items:center;'><b>Kode #" + ord.kode + " (" + ord.layanan + ")</b>" + badge + "</div>" +
+            "<div style='margin-top:4px;color:#e2e8f0;'><b>Rute:</b> " + ord.titikA + " → " + ord.titikB + " (" + ord.jarak + ")</div>" +
+            (ord.alamatSpesifik ? "<div style='color:#fde047;'><b>Patokan:</b> " + ord.alamatSpesifik + "</div>" : "") +
+            "<div style='color:#cbd5e1;'><b>Detail:</b> " + ord.detail + "</div>" +
+            "<div style='color:#4ade80;font-weight:bold;margin-top:2px;'>Tarif Awal: " + ord.estimasi + "</div>" +
+            mapsLink + fotoView + btnAksi +
+          "</div>";
+        }
+      }
+      box.innerHTML = adaOrder ? html : "Belum ada orderan baru masuk.";
+    }).catch(function(){});
+  }
+
+  function terimaOrderDriver(kode) {
+    if (!isDriver) return;
+    fetch(FIREBASE_URL + "/orders/" + kode + ".json").then(function(r){ return r.json(); }).then(function(ord){
+      if (!ord) { alert("Order sudah dibatalkan penumpang."); muatOrderMasukDriver(); return; }
+      var drvNama = "Driver";
+      for (var i = 0; i < daftarDriver.length; i++) { if (daftarDriver[i].id === driverAktifId) { drvNama = daftarDriver[i].nama; break; } }
+      ord.statusOrder = "diterima";
+      ord.driverId = driverAktifId;
+      ord.driverNama = drvNama;
+
+      if (ord.mode) setMode(ord.mode);
+      if (typeof ord.titikAIdx === "number") document.getElementById("titikA").value = ord.titikAIdx;
+      if (typeof ord.titikBIdx === "number") document.getElementById("titikB").value = ord.titikBIdx;
+      if (typeof ord.koreksiJarak === "number") { koreksiJarak = ord.koreksiJarak; document.getElementById("val-koreksi-jarak").innerText = (koreksiJarak > 0 ? "+" : "") + koreksiJarak + "m"; }
+      if (ord.state) { state = ord.state; updateUIValues(); }
+      hitungTarif();
+
+      fetch(FIREBASE_URL + "/orders/" + kode + ".json", { method: "PUT", body: JSON.stringify(ord) }).then(function(){
+        kodeTripAktif = kode;
+        isRoomConnected = true;
+        sessionStorage.setItem("room_driver_aktif", kode);
+        document.getElementById("input-kode-driver").value = kode;
+        terapkanKunciTombol();
+        mulaiTimerJemput();
+        muatOrderMasukDriver();
+        document.getElementById("radar-jarak-driver").innerText = "✅ Order #" + kode + " diterima! Menuju lokasi jemput (Timer 15 menit aktif).";
+      });
+    });
+  }
+
+  function pilihOrderAktifDriver(kode) {
+    document.getElementById("input-kode-driver").value = kode;
+    hubungkanKodeDriver();
+  }
+
+  function tolakOrderDriver(kode) {
+    if (!isDriver || !confirm("Tolak / hapus order #" + kode + "?")) return;
+    fetch(FIREBASE_URL + "/orders/" + kode + ".json", { method: "DELETE" }).then(function(){
+      muatOrderMasukDriver();
+    });
+  }
+  function hubungkanKodeDriver() {
+    var k = document.getElementById("input-kode-driver").value.trim();
+    if (k.length !== 4 || isNaN(k)) { alert("Masukkan 4 angka Kode Trip penumpang."); return; }
+    kodeTripAktif = k;
+    isRoomConnected = true;
+    sessionStorage.setItem("room_driver_aktif", k);
+    terapkanKunciTombol();
+    document.getElementById("radar-jarak-driver").innerText = "🔄 Terhubung ke Kode #" + k + " — Mengecek jarak GPS (syarat ≤ 50m)...";
+    kirimSyncDriver(true);
+  }
+
+  function hitungJarakMeterGPS(lat1, lon1, lat2, lon2) {
+    if (lat1 === null || lat2 === null) return null;
+    var R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  function initLokasi() {
+    var selA = document.getElementById("titikA"), selB = document.getElementById("titikB");
+    for (var i = 0; i < lokasiData.length; i++) {
+      var oA = document.createElement("option"); oA.value = i; oA.text = lokasiData[i].nama;
+      if (i === 0) oA.selected = true; selA.add(oA);
+      var oB = document.createElement("option"); oB.value = i; oB.text = lokasiData[i].nama;
+      if (i === 1) oB.selected = true; selB.add(oB);
+    }
+  }
+
+  function ubahJarakManual(d) { koreksiJarak += d; document.getElementById("val-koreksi-jarak").innerText = (koreksiJarak > 0 ? "+" : "") + koreksiJarak + "m"; hitungTarif(); }
+  function resetKoreksiJarak() { koreksiJarak = 0; document.getElementById("val-koreksi-jarak").innerText = "0m"; }
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById("tab-antar").className = "mode-btn" + (mode === "antar" ? " active" : "");
+    document.getElementById("tab-carter").className = "mode-btn" + (mode === "carter" ? " active" : "");
+    document.getElementById("tab-barang").className = "mode-btn" + (mode === "barang" ? " active" : "");
+    var desc = document.getElementById("mode-desc"), secP = document.getElementById("section-penumpang"), secB = document.getElementById("section-barang-detail"), secBP = document.getElementById("section-bawaan-penumpang");
+    if (mode === "antar") { desc.innerText = "Mode Antar Saja: Perjalanan satu arah untuk penumpang & bawaan standar."; secP.classList.remove("hidden"); secBP.classList.remove("hidden"); secB.classList.add("hidden"); if (state.dewasa === 0 && state.anak === 0) state.dewasa = 1; }
+    else if (mode === "carter") { desc.innerText = "Mode Carter / PP: Jarak pulang-pergi (2x) hemat 20%."; secP.classList.remove("hidden"); secBP.classList.remove("hidden"); secB.classList.add("hidden"); if (state.dewasa === 0 && state.anak === 0) state.dewasa = 1; }
+    else { desc.innerText = "Mode Angkut Barang: Khusus muatan barang (hitung dimensi, unit & bongkar-muat)."; secP.classList.add("hidden"); secBP.classList.add("hidden"); secB.classList.remove("hidden"); }
+    siapOrderBaru(); updateUIValues(); hitungTarif();
+  }
+
+  function ubahQty(k, d) {
+    var minVal = (k === "unitBarang") ? 1 : 0;
+    state[k] = Math.max(minVal, state[k] + d);
+    if (currentMode !== "barang" && k === "dewasa" && state.dewasa === 0 && state.anak === 0) state.dewasa = 1;
+    updateUIValues(); hitungTarif();
+  }
+
+  function updateUIValues() {
+    document.getElementById("val-dewasa").innerText = state.dewasa;
+    document.getElementById("val-anak").innerText = state.anak;
+    document.getElementById("val-bawaanPax").innerText = state.bawaanPax;
+    document.getElementById("val-unitBarang").innerText = state.unitBarang;
+  }
+
+  function formatRupiah(n) { return "Rp " + Math.round(n).toLocaleString("id-ID"); }
+  function formatWaktu(s) { var m = Math.floor(s / 60), d = s % 60; return (m < 10 ? "0" : "") + m + ":" + (d < 10 ? "0" : "") + d; }
+  function hitungTarif() {
+    var idxA = parseInt(document.getElementById("titikA").value, 10), idxB = parseInt(document.getElementById("titikB").value, 10);
+    var jarakDasar = Math.max(300, (Math.abs(lokasiData[idxB].pos - lokasiData[idxA].pos) || 500) + koreksiJarak);
+    var totalJarak = (currentMode === "carter") ? (jarakDasar * 2) : jarakDasar;
+    var mult = 1.0, biayaUtama = 0, biayaTambahan = 0, namaLayanan = "", biayaJarak = 0;
+
+    if (currentMode === "antar") {
+      namaLayanan = "Antar Saja"; document.getElementById("label-biaya-utama").innerText = "Penumpang:";
+      biayaUtama = (state.dewasa * 4500) + (state.anak * 3000);
+      if (state.dewasa > 1 || (state.dewasa >= 1 && state.anak >= 2) || state.anak >= 3) mult = 1.5;
+      if (state.bawaanPax > 2) { biayaTambahan += (state.bawaanPax - 2) * 1500; mult = Math.max(mult, 1.3); }
+      biayaJarak = totalJarak * (TARIF_METER * mult);
+    } else if (currentMode === "carter") {
+      namaLayanan = "Carter / PP"; document.getElementById("label-biaya-utama").innerText = "Penumpang:";
+      biayaUtama = (state.dewasa * 4500) + (state.anak * 3000);
+      biayaJarak = (totalJarak * TARIF_METER) * 0.8;
+      if (state.bawaanPax > 2) biayaTambahan += (state.bawaanPax - 2) * 1500;
+    } else {
+      namaLayanan = "Angkut Barang"; document.getElementById("label-biaya-utama").innerText = "Ongkos Muatan & Dimensi:";
+      var u = state.unitBarang, pad = document.getElementById("kepadatanBarang").value;
+      var p = Math.max(10, parseFloat(document.getElementById("dimP").value) || 60);
+      var l = Math.max(10, parseFloat(document.getElementById("dimL").value) || 40);
+      var t = Math.max(10, parseFloat(document.getElementById("dimT").value) || 30);
+      var volLiter = (p * l * t) / 1000;
+      var baseUnit = (pad === "padat") ? 5800 : (pad === "sedang" ? 3200 : 2000);
+      var diskon = (u >= 20) ? 0.40 : (u >= 11 ? 0.30 : (u >= 6 ? 0.20 : (u >= 3 ? 0.10 : 0)));
+      var ongkosUnit = (u * baseUnit) * (1 - diskon);
+      var ongkosDim = (p > 250 || l > 140 || t > 130 || volLiter > 900) ? 13500 : ((p > 150 || l > 100 || t > 90 || volLiter > 450) ? 9000 : 0);
+      biayaUtama = Math.max(ongkosUnit, ongkosDim);
+      mult = (p > 250 || u >= 10) ? 1.8 : ((p > 150 || u >= 4 || pad === "padat") ? 1.35 : 1.0);
+      if (document.getElementById("muatTenda").checked) biayaTambahan += 5000;
+      var bkr = document.getElementById("opsiBongkar").value;
+      if (bkr === "bantu") biayaTambahan += 3000 + (u > 5 ? (u - 5) * 500 : 0);
+      else if (bkr === "sendiri") biayaTambahan += 6000 + (u > 4 ? (u - 4) * 1000 : 0);
+      biayaJarak = totalJarak * (TARIF_METER * mult);
+      if (jarakDasar > 4000) biayaJarak = biayaJarak * 0.72;
+    }
+
+    var waktuIdeal = Math.ceil(totalJarak / 333.33);
+    batasCepatMnt = Math.max(2, Math.floor(waktuIdeal * 0.8));
+    batasLambatMnt = waktuIdeal + 5;
+    tarifPerMenitJalan = Math.round(333.33 * TARIF_METER * (currentMode === "carter" ? 0.8 : mult));
+
+    var estimasiDasar = Math.round(biayaJarak + biayaUtama + biayaTambahan);
+    if (!argoSelesai) estimasiAwalSimpan = estimasiDasar;
+
+    var ekstraArgo = 0;
+    var mntJalan = detikJalan / 60, mntTunggu = detikTunggu / 60;
+    if (mntJalan > batasLambatMnt) ekstraArgo += (mntJalan - batasLambatMnt) * tarifPerMenitJalan;
+    else if (argoSelesai && detikJalan > 0 && mntJalan < batasCepatMnt) ekstraArgo += estimasiDasar * 0.15;
+    if (detikTunggu > 0) ekstraArgo += mntTunggu * (5000 / 30);
+
+    var totalAkhir = Math.round(estimasiDasar + ekstraArgo);
+    var nilai15 = Math.round(totalAkhir * 0.15);
+
+    document.getElementById("sum-layanan").innerText = namaLayanan;
+    document.getElementById("sum-jarak").innerText = totalJarak.toLocaleString("id-ID") + " m";
+    document.getElementById("label-biaya-jarak").innerText = currentMode === "carter" ? "Biaya Jarak PP (Hemat 20%):" : "Biaya Jarak (Rp " + (TARIF_METER * mult).toFixed(1) + "/m):";
+    document.getElementById("sum-biaya-jarak").innerText = formatRupiah(biayaJarak);
+    document.getElementById("sum-biaya-utama").innerText = formatRupiah(biayaUtama);
+    document.getElementById("sum-tambahan").innerText = formatRupiah(biayaTambahan);
+    document.getElementById("sum-argo-ekstra").innerText = formatRupiah(ekstraArgo);
+    document.getElementById("sum-total").innerText = formatRupiah(totalAkhir);
+    document.getElementById("info-batas-wajar").innerText = batasCepatMnt + " – " + batasLambatMnt + " menit";
+    document.getElementById("info-tarif-menit").innerText = tarifPerMenitJalan.toLocaleString("id-ID");
+    document.getElementById("val-kompensasi").innerText = formatRupiah(nilai15);
+    document.getElementById("val-denda").innerText = formatRupiah(nilai15);
+    updateLinkWA();
+  }
+  function kirimSyncDriver(forceConnect) {
+    if (!isDriver || !FIREBASE_URL || !kodeTripAktif) return;
+    var payload = {
+      connected: true,
+      argoMode: argoMode,
+      argoStartTime: argoStartTime,
+      baseDetikJalan: baseDetikJalan,
+      baseDetikTunggu: baseDetikTunggu,
+      argoSelesai: argoSelesai,
+      jemputStart: lastJemputSync,
+      driverLat: gpsDriverLat,
+      driverLon: gpsDriverLon,
+      updatedAt: Date.now()
+    };
+    fetch(FIREBASE_URL + "/trips/" + kodeTripAktif + "/driver.json", { method: "PUT", body: JSON.stringify(payload) }).catch(function(){});
+    if (forceConnect) sinkronRoomSekarang();
+  }
+
+  function sinkronRoomSekarang() {
+    if (!FIREBASE_URL || !kodeTripAktif) return;
+    if (isDriver) {
+      fetch(FIREBASE_URL + "/trips/" + kodeTripAktif + "/pax.json").then(function(r){ return r.json(); }).then(function(p){
+        var radar = document.getElementById("radar-jarak-driver");
+        if (!p || !p.lat) {
+          jarakAntarHP = null;
+          radar.style.color = "#fde047";
+          radar.innerText = "📡 Kode #" + kodeTripAktif + " terhubung. Menunggu GPS Penumpang aktif...";
+          terapkanKunciTombol();
+          return;
+        }
+        gpsPaxLat = p.lat; gpsPaxLon = p.lon;
+        var onlinePax = (Date.now() - (p.updatedAt || 0)) < 15000;
+        var statusNet = onlinePax ? "🟢 Penumpang Online" : "🔴 Sinyal Penumpang Putus (Timer tetap aman)";
+        jarakAntarHP = hitungJarakMeterGPS(gpsDriverLat, gpsDriverLon, gpsPaxLat, gpsPaxLon);
+        if (jarakAntarHP === null) {
+          radar.style.color = "#fde047";
+          radar.innerText = statusNet + " | ⚠️ Aktifkan GPS HP Driver untuk cek batas 50m.";
+        } else if (jarakAntarHP <= 50) {
+          radar.style.color = "#86efac";
+          radar.innerText = statusNet + " | ✅ Jarak Dekat: " + jarakAntarHP + "m (≤50m, Siap Jalan!)";
+        } else {
+          radar.style.color = "#fca5a5";
+          radar.innerText = statusNet + " | 🚫 Jarak Masih " + jarakAntarHP + "m (Harus ≤50m agar tombol Jalan terbuka)";
+        }
+        terapkanKunciTombol();
+      }).catch(function(){});
+    } else {
+      if (gpsPaxLat !== null) {
+        fetch(FIREBASE_URL + "/trips/" + kodeTripAktif + "/pax.json", {
+          method: "PUT",
+          body: JSON.stringify({ lat: gpsPaxLat, lon: gpsPaxLon, updatedAt: Date.now() })
+        }).catch(function(){});
+      }
+      if (orderAktifPax) {
+        fetch(FIREBASE_URL + "/orders/" + kodeTripAktif + ".json").then(function(r){ return r.json(); }).then(function(ord){
+          if (!ord) {
+            orderAktifPax = null;
+            localStorage.removeItem("order_aktif_pax");
+            document.getElementById("pax-order-status-box").classList.add("hidden");
+            document.getElementById("btn-pesan-apk").innerText = "🚀 Pesan Bentor Sekarang (Langsung di APK)";
+          } else {
+            orderAktifPax = ord;
+            localStorage.setItem("order_aktif_pax", JSON.stringify(ord));
+            tampilkanStatusOrderPenumpang(ord);
+          }
+        }).catch(function(){});
+      }
+      fetch(FIREBASE_URL + "/trips/" + kodeTripAktif + "/driver.json").then(function(r){ return r.json(); }).then(function(d){
+        if (!d) return;
+        if (d.connected && !kodeTerkunciDriver) {
+          kodeTerkunciDriver = true;
+          document.getElementById("btn-ganti-kode").disabled = true;
+          document.getElementById("btn-ganti-kode").classList.add("btn-locked");
+          document.getElementById("status-kunci-kode").innerText = "🔒 Terhubung ke Driver (Kode Terkunci)";
+        }
+        argoMode = d.argoMode || "stop";
+        argoSelesai = !!d.argoSelesai;
+        var elapsed = (argoMode !== "stop" && d.argoStartTime > 0) ? Math.max(0, Math.floor((Date.now() - d.argoStartTime) / 1000)) : 0;
+        detikJalan = (d.baseDetikJalan || 0) + (argoMode === "jalan" ? elapsed : 0);
+        detikTunggu = (d.baseDetikTunggu || 0) + (argoMode === "tunggu" ? elapsed : 0);
+        document.getElementById("disp-jalan").innerText = formatWaktu(detikJalan);
+        document.getElementById("disp-tunggu").innerText = formatWaktu(detikTunggu);
+        if (argoSelesai) {
+          document.getElementById("label-total-akhir").innerText = "TOTAL BAYAR AKHIR";
+          document.getElementById("argo-status-text").innerText = "Status: 🏁 Perjalanan Selesai (Dikunci Driver)";
+          var boxP = document.getElementById("box-perbandingan");
+          boxP.classList.remove("hidden");
+          boxP.innerHTML = "Estimasi Awal: <b>" + formatRupiah(estimasiAwalSimpan) + "</b> | Jalan: <b>" + formatWaktu(detikJalan) + "</b> | Tunggu: <b>" + formatWaktu(detikTunggu) + "</b>";
+        } else if (argoMode === "jalan") {
+          document.getElementById("label-total-akhir").innerText = "TARIF BERJALAN";
+          document.getElementById("box-perbandingan").classList.add("hidden");
+          document.getElementById("argo-status-text").innerText = "Status: ▶️ Sedang Jalan (Timer Driver Aktif)";
+        } else if (argoMode === "tunggu") {
+          document.getElementById("label-total-akhir").innerText = "TARIF BERJALAN";
+          document.getElementById("box-perbandingan").classList.add("hidden");
+          document.getElementById("argo-status-text").innerText = "Status: ⏸️ Sedang Berhenti (Timer Driver Aktif)";
+        } else {
+          document.getElementById("label-total-akhir").innerText = "ESTIMASI AWAL";
+          document.getElementById("box-perbandingan").classList.add("hidden");
+          document.getElementById("argo-status-text").innerText = "Status: Siap Berangkat";
+        }
+
+        if (d.jemputStart && d.jemputStart > 0) {
+          var sisa = Math.max(0, (15 * 60) - Math.floor((Date.now() - d.jemputStart) / 1000));
+          var disp = document.getElementById("display-timer");
+          if (sisa <= 0) {
+            disp.style.color = "#dc2626";
+            disp.innerText = "🚨 15 MENIT HABIS! Diskon 15% (" + document.getElementById("val-kompensasi").innerText + ")";
+          } else {
+            disp.style.color = "#15803d";
+            disp.innerText = "⏳ Sisa waktu jemput: " + formatWaktu(sisa);
+          }
+        } else {
+          document.getElementById("display-timer").innerText = "";
+        }
+        hitungTarif();
+      }).catch(function(){});
+    }
+  }
+  function modeArgo(mode) {
+    if (!isDriver) return;
+    if (!isRoomConnected) {
+      alert("⚠️ Terkunci! Terima order masuk atau masukkan 4 angka Kode Trip penumpang terlebih dahulu.");
+      return;
+    }
+    if (mode === "jalan" && argoMode === "stop" && jarakAntarHP !== null && jarakAntarHP > 50) {
+      alert("🚫 Terlalu Jauh! Jarak GPS dengan penumpang masih " + jarakAntarHP + " meter.\nHarus mendekat hingga ≤ 50 meter sebelum memulai perjalanan.");
+      return;
+    }
+    if (mode === "tunggu" && !bolehModeTunggu) {
+      alert("⏳ Tombol Tunggu terkunci! Baru terbuka otomatis setelah bentor diam di tempat selama minimal 2 menit.");
+      return;
+    }
+    var now = Date.now();
+    if (argoMode === "jalan" && argoStartTime > 0) baseDetikJalan += Math.floor((now - argoStartTime) / 1000);
+    if (argoMode === "tunggu" && argoStartTime > 0) baseDetikTunggu += Math.floor((now - argoStartTime) / 1000);
+    argoSelesai = false; argoMode = mode; argoStartTime = now;
+    terapkanKunciTombol();
+    setStatusManual("sibuk");
+    document.getElementById("label-total-akhir").innerText = "TARIF BERJALAN";
+    document.getElementById("box-perbandingan").classList.add("hidden");
+    document.getElementById("argo-status-text").innerText = mode === "jalan" ? "Status: ▶️ Sedang Jalan (Timer Jalan Aktif)" : "Status: ⏸️ Sedang Berhenti (Timer Tunggu Aktif)";
+    kirimSyncDriver(false);
+    clearInterval(argoInterval);
+    argoInterval = setInterval(function() {
+      var el = Math.max(0, Math.floor((Date.now() - argoStartTime) / 1000));
+      detikJalan = baseDetikJalan + (argoMode === "jalan" ? el : 0);
+      detikTunggu = baseDetikTunggu + (argoMode === "tunggu" ? el : 0);
+      document.getElementById("disp-jalan").innerText = formatWaktu(detikJalan);
+      document.getElementById("disp-tunggu").innerText = formatWaktu(detikTunggu);
+      hitungTarif();
+    }, 1000);
+  }
+
+  function selesaiArgo() {
+    if (!isDriver || argoSelesai) return;
+    var now = Date.now();
+    if (argoMode === "jalan" && argoStartTime > 0) baseDetikJalan += Math.floor((now - argoStartTime) / 1000);
+    if (argoMode === "tunggu" && argoStartTime > 0) baseDetikTunggu += Math.floor((now - argoStartTime) / 1000);
+    detikJalan = baseDetikJalan; detikTunggu = baseDetikTunggu;
+    clearInterval(argoInterval); argoMode = "stop"; argoStartTime = 0; argoSelesai = true;
+    terapkanKunciTombol();
+    hitungTarif();
+    kirimSyncDriver(false);
+    setStatusManual("online");
+    document.getElementById("label-total-akhir").innerText = "TOTAL BAYAR AKHIR";
+    document.getElementById("argo-status-text").innerText = "Status: 🏁 Perjalanan Selesai (Tercatat)";
+    var boxP = document.getElementById("box-perbandingan");
+    boxP.classList.remove("hidden");
+    boxP.innerHTML = "Estimasi Awal: <b>" + formatRupiah(estimasiAwalSimpan) + "</b> | Jalan: <b>" + formatWaktu(detikJalan) + "</b> | Tunggu: <b>" + formatWaktu(detikTunggu) + "</b>";
+
+    if (FIREBASE_URL && kodeTripAktif) {
+      fetch(FIREBASE_URL + "/orders/" + kodeTripAktif + "/statusOrder.json", { method: "PUT", body: JSON.stringify("selesai") }).then(function(){
+        muatOrderMasukDriver();
+      }).catch(function(){});
+    }
+
+    var namaA = lokasiData[document.getElementById("titikA").value].nama;
+    var namaB = lokasiData[document.getElementById("titikB").value].nama;
+    var totalStr = document.getElementById("sum-total").innerText;
+    var totalAngka = parseInt(totalStr.replace(/[^0-9]/g, ""), 10) || 0;
+    var riwayat = JSON.parse(localStorage.getItem("riwayat_bentor") || "[]");
+    riwayat.unshift({ rute: namaA + " → " + namaB, total: totalAngka, text: totalStr, jam: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) });
+    localStorage.setItem("riwayat_bentor", JSON.stringify(riwayat));
+    tampilkanRiwayat();
+  }
+
+  function resetArgoDriver() {
+    if (!isDriver) return;
+    clearInterval(argoInterval); clearInterval(timerJemputInterval);
+    argoMode = "stop"; argoStartTime = 0; baseDetikJalan = 0; baseDetikTunggu = 0;
+    detikJalan = 0; detikTunggu = 0; argoSelesai = false; lastJemputSync = 0;
+    terapkanKunciTombol();
+    document.getElementById("disp-jalan").innerText = "00:00"; document.getElementById("disp-tunggu").innerText = "00:00";
+    document.getElementById("label-total-akhir").innerText = "ESTIMASI AWAL"; document.getElementById("box-perbandingan").classList.add("hidden");
+    document.getElementById("argo-status-text").innerText = "Status: Siap Berangkat (Order Baru)"; document.getElementById("display-timer").innerText = "";
+    kirimSyncDriver(false);
+    setStatusManual("online");
+    hitungTarif();
+  }
+
+  function siapOrderBaru() {
+    resetKoreksiJarak();
+    if (isDriver) resetArgoDriver();
+    state = { dewasa: 1, anak: 0, bawaanPax: 0, unitBarang: 1 };
+    document.getElementById("muatTenda").checked = false;
+    document.getElementById("opsiBongkar").value = "jalan";
+    updateUIValues();
+  }
+
+  function tampilkanRiwayat() {
+    var riwayat = JSON.parse(localStorage.getItem("riwayat_bentor") || "[]");
+    document.getElementById("total-trip-count").innerText = riwayat.length;
+    var sum = 0, html = "";
+    for (var i = 0; i < riwayat.length; i++) {
+      sum += riwayat[i].total;
+      html += "<div style='margin-bottom:3px;'>• <b>#" + (riwayat.length - i) + "</b> (" + riwayat[i].jam + ") " + riwayat[i].rute + " — <b>" + riwayat[i].text + "</b></div>";
+    }
+    document.getElementById("total-pendapatan").innerText = formatRupiah(sum);
+    document.getElementById("list-riwayat").innerHTML = html || "Belum ada orderan selesai.";
+  }
+
+  function hapusRiwayat() { if (isDriver && confirm("Hapus catatan rekap order hari ini?")) { localStorage.removeItem("riwayat_bentor"); tampilkanRiwayat(); } }
+
+  function lacakGPSOtomatis() {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function(p) {
+      var lat = p.coords.latitude, lon = p.coords.longitude, now = Date.now();
+      if (isDriver) {
+        gpsDriverLat = lat; gpsDriverLon = lon;
+        if (lastAnchorLat === null) { lastAnchorLat = lat; lastAnchorLon = lon; diamSejakTime = now; }
+        var geser = hitungJarakMeterGPS(lastAnchorLat, lastAnchorLon, lat, lon);
+        if (geser !== null && geser > 15) {
+          lastAnchorLat = lat; lastAnchorLon = lon; diamSejakTime = now;
+          if (bolehModeTunggu) { bolehModeTunggu = false; terapkanKunciTombol(); }
+          if (argoMode === "tunggu") modeArgo("jalan");
+        } else {
+          if ((now - diamSejakTime) >= 120000 && !bolehModeTunggu) {
+            bolehModeTunggu = true; terapkanKunciTombol();
+          }
+        }
+      } else {
+        gpsPaxLat = lat; gpsPaxLon = lon;
+      }
+    }, function(){}, { enableHighAccuracy: true, timeout: 8000 });
+  }
+  function ambilGPS() {
+    var info = document.getElementById("info-gps");
+    if (!navigator.geolocation) { info.innerText = "HP tidak mendukung GPS."; return; }
+    info.innerText = "Mencari titik GPS...";
+    navigator.geolocation.getCurrentPosition(function(p) {
+      gpsPaxLat = p.coords.latitude; gpsPaxLon = p.coords.longitude;
+      linkMapsGPS = ["https:", "", "https://google.com", "?q=" + p.coords.latitude + "," + p.coords.longitude].join("/");
+      info.style.color = "#15803d"; info.innerText = "✅ Titik GPS terkunci!"; updateLinkWA();
+    }, function() { info.style.color = "#b45309"; info.innerText = "⚠️ Aktifkan izin Lokasi HP untuk GPS."; }, { enableHighAccuracy: true, timeout: 10000 });
+  }
+
+  function cekFoto() {
+    var f = document.getElementById("fotoPatokan");
+    adaFoto = (f.files && f.files.length > 0);
+    fotoBase64 = "";
+    if (!adaFoto) { document.getElementById("info-foto").innerText = ""; updateLinkWA(); return; }
+    document.getElementById("info-foto").innerText = "⏳ Memproses foto agar cepat terkirim di APK...";
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var canvas = document.createElement("canvas");
+        var maxW = 480, scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale; canvas.height = img.height * scale;
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        fotoBase64 = canvas.toDataURL("image/jpeg", 0.65);
+        document.getElementById("info-foto").innerText = "✅ Foto siap dikirim langsung di APK!";
+        updateLinkWA();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(f.files[0]);
+  }
+
+  function mulaiTimerJemput() {
+    if (!isDriver) return;
+    if (!isRoomConnected) { alert("⚠️ Terkunci! Terima order masuk atau masukkan 4 angka Kode Trip penumpang terlebih dahulu."); return; }
+    clearInterval(timerJemputInterval); var s = 15 * 60, disp = document.getElementById("display-timer");
+    lastJemputSync = Date.now();
+    setStatusManual("sibuk");
+    kirimSyncDriver(false);
+    timerJemputInterval = setInterval(function() {
+      s--; if (s <= 0) { clearInterval(timerJemputInterval); disp.style.color = "#dc2626"; disp.innerText = "🚨 15 MENIT HABIS! Diskon 15% (" + document.getElementById("val-kompensasi").innerText + ")"; }
+      else { disp.style.color = "#15803d"; disp.innerText = "⏳ Sisa waktu jemput: " + formatWaktu(s); }
+    }, 1000);
+  }
+
+  function updateLinkWA() {
+    var namaA = lokasiData[document.getElementById("titikA").value].nama, namaB = lokasiData[document.getElementById("titikB").value].nama;
+    var alm = document.getElementById("alamatSpesifik").value.trim(), total = document.getElementById("sum-total").innerText, n15 = document.getElementById("val-kompensasi").innerText;
+    var infoJ = namaA + (alm ? " (" + alm + ")" : "") + (linkMapsGPS ? "%0A*GPS:* " + linkMapsGPS : "") + (adaFoto ? "%0A*(Saya lampirkan foto di chat)*" : "");
+    var det = "";
+    if (currentMode === "barang") {
+      var dimStr = document.getElementById("dimP").value + "x" + document.getElementById("dimL").value + "x" + document.getElementById("dimT").value + "cm";
+      var tendaStr = document.getElementById("muatTenda").checked ? " | Atas Tenda" : "";
+      var bkrVal = document.getElementById("opsiBongkar").value;
+      var bkrStr = (bkrVal === "jalan") ? "Turun Pinggir Jalan" : (bkrVal === "bantu" ? "Masuk Rumah (Dibantu)" : "Masuk Rumah (Angkat Sendiri)");
+      det = "- Muatan: " + state.unitBarang + " unit (" + document.getElementById("kepadatanBarang").value + ", " + dimStr + tendaStr + ")%0A- Penurunan: " + bkrStr;
+    } else {
+      det = "- Penumpang: " + state.dewasa + " Dewasa, " + state.anak + " Anak" + (state.bawaanPax > 0 ? " | Bawaan: " + state.bawaanPax + " unit" : "");
+    }
+    var pesan = "Halo Bentor Banggai Laut, pesan:%0A*Kode Trip:* " + kodeTripAktif + "%0A*Layanan:* " + document.getElementById("sum-layanan").innerText + "%0A*Jemput:* " + infoJ + "%0A*Tujuan:* " + namaB + "%0A*Jarak:* " + document.getElementById("sum-jarak").innerText + "%0A" + det + "%0A*ESTIMASI AWAL: " + total + "*%0A*Batas Wajar:* " + batasCepatMnt + "-" + batasLambatMnt + " mnt (Telat jemput >15m / Tunggu >10m = 15% atau " + n15 + ")";
+
+    var selId = document.getElementById("pilihDriverWA").value;
+    var drvObj = daftarDriver[0];
+    for (var i = 0; i < daftarDriver.length; i++) { if (daftarDriver[i].id === selId) { drvObj = daftarDriver[i]; break; } }
+
+    var btnOrderAPK = document.getElementById("btn-pesan-apk");
+    var btnWA = document.getElementById("btn-wa-link");
+    var notifWA = document.getElementById("notif-wa-driver");
+    btnWA.href = ["https:", "", "wa.me", drvObj.wa].join("/") + "?text=" + pesan;
+    btnWA.innerText = "💬 Chat WA Cadangan (" + drvObj.nama + ")";
+    if (!orderAktifPax) btnOrderAPK.innerText = "🚀 Pesan " + drvObj.nama + " Sekarang (Dalam APK)";
+
+    if (drvObj.status !== "online") {
+      notifWA.classList.remove("hidden");
+      notifWA.innerText = drvObj.status === "sibuk"
+        ? "⛔ Driver " + drvObj.nama + " sedang mengantar penumpang lain (Tidak dapat menerima order saat ini)"
+        : "⛔ Driver " + drvObj.nama + " sedang OFF / Istirahat (Tidak dapat menerima order saat ini)";
+      btnOrderAPK.classList.add("offline-mode");
+      btnWA.classList.add("offline-mode");
+    } else {
+      notifWA.classList.add("hidden");
+      btnOrderAPK.classList.remove("offline-mode");
+      btnWA.classList.remove("offline-mode");
+    }
+  }
+
+  function resetSemua() {
+    siapOrderBaru(); linkMapsGPS = ""; adaFoto = false; fotoBase64 = "";
+    document.getElementById("alamatSpesifik").value = ""; document.getElementById("info-gps").innerText = "";
+    document.getElementById("fotoPatokan").value = ""; document.getElementById("info-foto").innerText = "";
+    hitungTarif();
+  }
+
+  function setStatusManual(m) {
+    if (!isDriver) return;
+    for (var i = 0; i < daftarDriver.length; i++) {
+      if (daftarDriver[i].id === driverAktifId) { daftarDriver[i].status = m; break; }
+    }
+    simpanDaftarDriver();
+  }
+
+  try {
+    var savedOrdPax = localStorage.getItem("order_aktif_pax");
+    if (savedOrdPax) {
+      orderAktifPax = JSON.parse(savedOrdPax);
+      if (orderAktifPax && orderAktifPax.kode) {
+        kodeTripAktif = orderAktifPax.kode;
+        localStorage.setItem("kode_trip_bentor", kodeTripAktif);
+        tampilkanStatusOrderPenumpang(orderAktifPax);
+      }
+    }
+  } catch(e) {}
+
+  cekAksesDriver(); initLokasi(); muatDaftarDriver(); tampilkanRiwayat(); hitungTarif(); lacakGPSOtomatis(); muatOrderMasukDriver();
+  setInterval(cekAksesDriver, 30000);
+  setInterval(muatDaftarDriver, 10000);
+  setInterval(lacakGPSOtomatis, 5000);
+  setInterval(sinkronRoomSekarang, 2500);
+  setInterval(muatOrderMasukDriver, 3000);
+</script>
+</body>
+</html>
